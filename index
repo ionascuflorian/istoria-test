@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducere în Istoria Artei - Ghid Interactiv</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Museum Parchment -->
+    <!-- Colors: Background: Stone-50 (#fafaf9), Text: Stone-800 (#292524), Accents: Amber-700 (#b45309) & Stone-500 (#78716c) -->
+    <!-- Why: Evokes the feeling of classic manuscripts, museums, and sketches, fitting for an art history context. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* Stone 50 */
+            color: #292524; /* Stone 800 */
+        }
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab-active {
+            border-bottom: 2px solid #b45309;
+            color: #b45309;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            color: #78716c;
+        }
+        .tab-inactive:hover {
+            color: #44403c;
+        }
+        /* Custom scrollbar for text areas if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-stone-900 text-stone-100 shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold serif-font tracking-wider">Arta & Vizualitate</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="navigateTo('intro')" class="hover:text-amber-400 transition-colors">Disciplina</button>
+                    <button onclick="navigateTo('perceptie')" class="hover:text-amber-400 transition-colors">Percepție & Artist</button>
+                    <button onclick="navigateTo('concepte')" class="hover:text-amber-400 transition-colors">Concepte & Metode</button>
+                    <button onclick="navigateTo('epoci')" class="hover:text-amber-400 transition-colors">Epoci Istorice</button>
+                </div>
+                <!-- Mobile menu button wrapper -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-stone-300 hover:text-white focus:outline-none">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigateTo('intro')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-stone-700 w-full text-left">Disciplina</button>
+                <button onclick="navigateTo('perceptie')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-stone-700 w-full text-left">Percepție & Artist</button>
+                <button onclick="navigateTo('concepte')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-stone-700 w-full text-left">Concepte & Metode</button>
+                <button onclick="navigateTo('epoci')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-stone-700 w-full text-left">Epoci Istorice</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 space-y-12">
+
+        <!-- HEADER SECTION -->
+        <header class="text-center py-10 border-b border-stone-200">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-800 mb-4 serif-font">Introducere în Istoria Artei</h1>
+            <p class="text-lg text-stone-600 max-w-2xl mx-auto">
+                O explorare interactivă a cursurilor din octombrie 2025. Descoperiți mecanismele vizualității, rolul artistului și evoluția marilor epoci istorice.
+            </p>
+        </header>
+
+        <!-- SECTION 1: INTRODUCERE (DISCIPLINA) -->
+        <section id="intro" class="section-view transition-opacity duration-500">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200 mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-stone-800 border-l-4 border-amber-700 pl-3">Disciplina Istoria Artei</h2>
+                <p class="mb-6 text-stone-700 leading-relaxed">
+                    Istoria artei nu este doar o înșiruire de date, ci o disciplină științifică ce cercetează totalitatea experienței artistice umane. Miza ei fundamentală este pătrunderea mecanismului de semnificare. Această secțiune analizează evoluția disciplinei și conexiunile ei interdisciplinare, de la "Istoria Naturală" a lui Plinius cel Bătrân până la Iconologia modernă.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Text Content -->
+                    <div class="space-y-4">
+                        <div class="bg-stone-50 p-4 rounded border border-stone-100">
+                            <h3 class="font-bold text-stone-800 mb-2">Etapele Dezvoltării</h3>
+                            <ul class="space-y-2 text-sm text-stone-700">
+                                <li class="flex items-start"><span class="text-amber-700 mr-2">●</span> <strong>Antichitate:</strong> Plinius cel Bătrân (Istoria Naturală) și Vitruviu (Arhitectură).</li>
+                                <li class="flex items-start"><span class="text-amber-700 mr-2">●</span> <strong>Renaștere:</strong> Leon Battista Alberti, Palladio, Lomazzo - teorie și revelație despre artă.</li>
+                                <li class="flex items-start"><span class="text-amber-700 mr-2">●</span> <strong>Sec. XVIII:</strong> Winckelmann, Hegel - cristalizarea disciplinei.</li>
+                                <li class="flex items-start"><span class="text-amber-700 mr-2">●</span> <strong>Epoca Modernă:</strong> Relații cu fenomenologia, sociologia și analizele de laborator.</li>
+                                <li class="flex items-start"><span class="text-amber-700 mr-2">●</span> <strong>Sec. XX:</strong> Diversificare masivă. Iconologia devine centrală.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded border border-amber-100">
+                            <h3 class="font-bold text-amber-900 mb-1">Nota Bene</h3>
+                            <p class="text-sm text-amber-800">Istoria artei este esențială pentru artiști pentru a-și înțelege locul și a dezvolta un limbaj propriu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chart: Evolution of Focus -->
+                    <div class="bg-white rounded p-2">
+                        <h4 class="text-center text-sm font-semibold text-stone-500 mb-2">Focusul Disciplinei în Timp (Conceptual)</h4>
+                        <div class="chart-container">
+                            <canvas id="disciplineChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-stone-400 mt-2">Reprezentare abstractă a ponderii intereselor academice</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PERCEPTIE SI ARTIST -->
+        <section id="perceptie" class="section-view hidden transition-opacity duration-500">
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Introductory Column -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-stone-800">
+                        <h2 class="text-2xl font-bold mb-3 text-stone-800">Experiența Vizualității</h2>
+                        <p class="text-stone-600 mb-4 text-sm">
+                            Arta este o experiență a vizualității filtrată prin categorii estetice. Nu este suficient să vezi; trebuie să privești și să ai viziune. Această secțiune explorează diferențele subtile dintre procesele optice și cele cognitive.
+                        </p>
+                        <div class="space-y-3">
+                            <button onclick="updateVisualDetail('vedere')" class="w-full text-left p-3 rounded bg-stone-100 hover:bg-stone-200 transition text-stone-800 font-semibold text-sm">👁️ Vederea</button>
+                            <button onclick="updateVisualDetail('privire')" class="w-full text-left p-3 rounded bg-stone-100 hover:bg-stone-200 transition text-stone-800 font-semibold text-sm">👀 Privirea</button>
+                            <button onclick="updateVisualDetail('viziune')" class="w-full text-left p-3 rounded bg-stone-100 hover:bg-stone-200 transition text-stone-800 font-semibold text-sm">🧠 Viziunea</button>
+                        </div>
+                    </div>
+                    
+                    <div id="visual-detail-box" class="bg-amber-50 p-5 rounded-lg border border-amber-100 text-amber-900 text-sm italic">
+                        Selectați un concept de mai sus pentru a vedea detaliile.
+                    </div>
+                </div>
+
+                <!-- Artist Anatomy Column -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                    <h2 class="text-2xl font-bold mb-4 text-stone-800">Triada Artistului</h2>
+                    <p class="mb-6 text-stone-700">
+                        Artistul nu creează în vid. Opera este rezultatul interacțiunii dintre <strong>Limbaj</strong>, <strong>Gândire</strong> și <strong>Conștiință</strong>, toate influențate de societate.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Chart for Artist Composition -->
+                        <div class="flex flex-col items-center">
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="artistTriadChart"></canvas>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-2 text-center">Interacțiunea facultăților creative</p>
+                        </div>
+
+                        <!-- Details Accordion-like -->
+                        <div class="space-y-4">
+                            <div class="p-3 bg-stone-50 rounded border-l-2 border-blue-500">
+                                <h4 class="font-bold text-stone-800">1. Limbaj (Verbal & Vizual)</h4>
+                                <p class="text-xs text-stone-600 mt-1">Sunt "fețele aceleiași coli". Un artist performant își dezvoltă limbajul verbal pentru a articula cel vizual.</p>
+                            </div>
+                            <div class="p-3 bg-stone-50 rounded border-l-2 border-green-500">
+                                <h4 class="font-bold text-stone-800">2. Gândire Plastică</h4>
+                                <p class="text-xs text-stone-600 mt-1">Gândirea în imagini. Implică analiză (dezmembrare), sinteză (atmosferă) și abstractizare (esență).</p>
+                            </div>
+                            <div class="p-3 bg-stone-50 rounded border-l-2 border-purple-500">
+                                <h4 class="font-bold text-stone-800">3. Conștiință & Societate</h4>
+                                <p class="text-xs text-stone-600 mt-1">Diurnă (veghe) vs. Nocturnă (subconștient). Artistul trebuie să ajungă la introspecție, depășind limitările epocii sale.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aesthetic Categories Tag Cloud (Visual Rep) -->
+            <div class="mt-8 bg-white p-6 rounded-lg border border-stone-200">
+                <h3 class="text-lg font-bold mb-4 text-stone-700">Categorii Estetice</h3>
+                <p class="text-sm text-stone-600 mb-4">Vizualitatea artistică este filtrată prin aceste lentile emoționale și intelectuale.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Frumosul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Urâtul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Grațiosul</span>
+                    <span class="px-3 py-1 bg-stone-800 text-stone-100 rounded-full text-sm border border-stone-600">Sublimul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Ludicul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Tragicul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Dramaticul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Terifiantul</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm border border-stone-300">Fantasticul</span>
+                    <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-sm border border-amber-300">Melancolia</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CONCEPTE SI METODE -->
+        <section id="concepte" class="section-view hidden transition-opacity duration-500">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-stone-200">
+                <h2 class="text-2xl font-bold mb-6 text-stone-800">Instrumentele Istoricului de Artă</h2>
+                <p class="text-stone-700 mb-8">
+                    Pentru a analiza o operă, istoricul folosește concepte specifice pentru a categorisi timpul și stilul, precum și metode de "citire" a imaginii.
+                </p>
+
+                <!-- Tabs for Methods -->
+                <div class="flex border-b border-stone-200 mb-6 overflow-x-auto">
+                    <button onclick="switchMethodTab('structura')" id="tab-structura" class="py-2 px-4 text-sm font-medium tab-active transition-colors whitespace-nowrap">Structuri Temporale</button>
+                    <button onclick="switchMethodTab('analiza')" id="tab-analiza" class="py-2 px-4 text-sm font-medium tab-inactive transition-colors whitespace-nowrap">Tipuri de Analiză</button>
+                    <button onclick="switchMethodTab('opera')" id="tab-opera" class="py-2 px-4 text-sm font-medium tab-inactive transition-colors whitespace-nowrap">Ce este Opera?</button>
+                </div>
+
+                <!-- Content: Structuri Temporale -->
+                <div id="content-structura" class="method-content animate-fade-in">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-stone-50 p-4 rounded hover:bg-white hover:shadow-md transition cursor-default">
+                            <h4 class="font-bold text-amber-700 mb-2">1. Epoca</h4>
+                            <p class="text-sm text-stone-600">Unitate largă, definită nu doar cronologic ci <strong>tipologic</strong>. Are o viziune despre lume, valori dominante și un model cosmologic specific.</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded hover:bg-white hover:shadow-md transition cursor-default">
+                            <h4 class="font-bold text-amber-700 mb-2">2. Curentul</h4>
+                            <p class="text-sm text-stone-600">Se manifestă în interiorul unei epoci (ex: Romantismul în Modernitate). Definit de o sensibilitate comună, practici similare și o concepție specifică despre artă.</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded hover:bg-white hover:shadow-md transition cursor-default">
+                            <h4 class="font-bold text-amber-700 mb-2">3. Generația</h4>
+                            <p class="text-sm text-stone-600">Unită de evenimente istorice și traume comune. Au probleme comune și soluții comune (politice, etice, sociale).</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded hover:bg-white hover:shadow-md transition cursor-default">
+                            <h4 class="font-bold text-amber-700 mb-2">4. Școala</h4>
+                            <p class="text-sm text-stone-600">Grup coagulat în jurul unui mentor sau model. Are capacitatea de a iniția și a lăsa o posteritate (ex: Școala de la Barbizon).</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded hover:bg-white hover:shadow-md transition cursor-default">
+                            <h4 class="font-bold text-amber-700 mb-2">5. Stilul</h4>
+                            <p class="text-sm text-stone-600">Maniera creatoare. Poate fi a epocii sau personală. Stilul este o "voce" și un simptom al ideilor ascunse.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content: Analiza -->
+                <div id="content-analiza" class="hidden method-content">
+                    <div class="space-y-6">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="flex-1 bg-blue-50 p-4 rounded border border-blue-100">
+                                <h4 class="font-bold text-blue-900 mb-2">Analiza Tematică</h4>
+                                <p class="text-sm text-blue-800 mb-2">Surprinderea subiectului (personaje + acțiune) și a temei generale.</p>
+                                <ul class="text-xs text-blue-700 list-disc list-inside">
+                                    <li>Identificarea <strong>motivelor</strong> vizuale.</li>
+                                    <li>Ex: Temă Război -> Motive: armă, bătălie, armură.</li>
+                                </ul>
+                            </div>
+                            <div class="flex-1 bg-green-50 p-4 rounded border border-green-100">
+                                <h4 class="font-bold text-green-900 mb-2">Analiza Stilistică</h4>
+                                <p class="text-sm text-green-800 mb-2">Urmărirea manierei de execuție prin distincții binare.</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs text-green-700">
+                                    <span class="bg-white px-2 py-1 rounded border">Liniar vs. Pictural</span>
+                                    <span class="bg-white px-2 py-1 rounded border">Plan vs. Profund</span>
+                                    <span class="bg-white px-2 py-1 rounded border">Închis vs. Deschis</span>
+                                    <span class="bg-white px-2 py-1 rounded border">Claritate vs. Neclaritate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="flex-1 bg-purple-50 p-4 rounded border border-purple-100">
+                                <h4 class="font-bold text-purple-900 mb-2">Analiza Estetică</h4>
+                                <p class="text-sm text-purple-800">Analiza mecanismului de generare a emoțiilor (tragic, sublim, etc.). Arta manipulează pentru a produce o trăire.</p>
+                            </div>
+                            <div class="flex-1 bg-amber-50 p-4 rounded border border-amber-100">
+                                <h4 class="font-bold text-amber-900 mb-2">Analiza Hermeneutică</h4>
+                                <p class="text-sm text-amber-800">Interpretare prin intuiție și descifrare simbolică. Fuziunea orizontului conștiinței privitorului cu cel al operei.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content: Opera -->
+                <div id="content-opera" class="hidden method-content">
+                    <div class="text-center max-w-2xl mx-auto space-y-6">
+                        <div class="p-6 bg-stone-900 text-stone-100 rounded shadow-lg">
+                            <h3 class="text-xl font-bold mb-2 serif-font">Ce este Opera?</h3>
+                            <p class="text-stone-300 italic">"Un dispozitiv video-mental care are rădăcini mai vechi decât autorul."</p>
+                            <div class="mt-6 flex justify-center gap-8 text-sm">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-amber-500">LOGOS</div>
+                                    <div class="text-stone-400">Expresie & Limbaj</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-amber-500">PATHOS</div>
+                                    <div class="text-stone-400">Emoție transmisă</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-amber-500">ETHOS</div>
+                                    <div class="text-stone-400">Valori & Atitudine</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-stone-600">
+                            <strong>Intentio Lectoris:</strong> Cititorul își inserează propria lectură în operă, colaborând cu ea pentru a crea sensul.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: EPOCI ARTISTICE -->
+        <section id="epoci" class="section-view hidden transition-opacity duration-500">
+            <h2 class="text-3xl font-bold mb-8 text-stone-800 border-b pb-4 serif-font">Călătorie prin Epoci</h2>
+            <p class="mb-6 text-stone-600">
+                O analiză comparativă a caracteristicilor definitorii pentru primele mari epoci ale umanității.
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Epoch Visual Comparison Chart -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold mb-4 text-center">Profilul Epocilor (Comparativ)</h3>
+                    <div class="chart-container">
+                        <canvas id="epochsChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center mt-2 text-stone-400">Valori calitative estimate bazate pe descrierile din curs.</p>
+                </div>
+
+                <!-- Interactive Epoch Details -->
+                <div class="space-y-4">
+                    <!-- Epoch Selector -->
+                    <div class="flex space-x-2 overflow-x-auto pb-2">
+                        <button onclick="showEpochDetail('preistorie')" class="bg-stone-800 text-white px-4 py-2 rounded text-sm whitespace-nowrap hover:bg-stone-700">Preistorie</button>
+                        <button onclick="showEpochDetail('orient')" class="bg-stone-200 text-stone-800 px-4 py-2 rounded text-sm whitespace-nowrap hover:bg-stone-300">Orient Antic</button>
+                        <button onclick="showEpochDetail('egipt')" class="bg-stone-200 text-stone-800 px-4 py-2 rounded text-sm whitespace-nowrap hover:bg-stone-300">Egipt Antic</button>
+                        <button onclick="showEpochDetail('grecia')" class="bg-stone-200 text-stone-800 px-4 py-2 rounded text-sm whitespace-nowrap hover:bg-stone-300">Grecia Antică</button>
+                    </div>
+
+                    <!-- Epoch Content Box -->
+                    <div id="epoch-content" class="bg-stone-50 p-6 rounded border border-stone-200 h-full max-h-[500px] overflow-y-auto">
+                        <!-- Content injected via JS -->
+                        <h3 class="text-xl font-bold mb-2 text-amber-800">Arta Preistorică</h3>
+                        <p class="text-sm text-stone-500 italic mb-4">cca. 17.000 cal BP</p>
+                        <ul class="space-y-2 text-stone-700 text-sm">
+                            <li><strong>Stilizare Complexă:</strong> Tendință spre abstractizare și geometrizare.</li>
+                            <li><strong>Dualitate:</strong> Imagini eficiente (pragmatice, ritualice) vs. Imagini suficiente (decorative, estetice).</li>
+                            <li><strong>Substrat Mitic:</strong> Teme predilecte: animalul, vânătoarea, mitul originilor.</li>
+                            <li><strong>Tehnică:</strong> Parietală (pe perete), folosirea liniei sugestive.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-6 mt-12 text-center text-sm">
+        <p>Sinteză generată pentru studiul Istoriei Artei | Octombrie 2025</p>
+    </footer>
+
+    <!-- Application Structure Plan:
+         Designed as a "Digital Study Companion".
+         1. Introduction: Sets the academic stage.
+         2. Perception: Clarifies the fundamental interaction (See vs Look).
+         3. Concepts/Methods: The toolbox of the historian.
+         4. Epochs: The application of theory to history.
+         Reasoning: Moves from Abstract/Theoretical -> Concrete/Historical.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Discipline Chart: Visualize the shift from craft/natural history to complex iconology.
+         2. Artist Triad Chart: Doughnut chart to show the holistic makeup of an artist (Language, Thought, Consciousness).
+         3. Epoch Radar Chart: To visually compare qualitative differences (Abstraction vs Naturalism) which are hard to grasp in text lists.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Charts via Chart.js.
+    -->
+
+    <script>
+        // --- DATA STORE ---
+        
+        const epochData = {
+            preistorie: {
+                title: "Arta Preistorică",
+                date: "cca. 17.000 cal BP",
+                points: [
+                    "<strong>Stilizare Complexă:</strong> Tendință spre abstractizare și geometrizare.",
+                    "<strong>Dualitate:</strong> Imagini eficiente (pragmatice) vs. Imagini suficiente (decorative).",
+                    "<strong>Substrat Mitic:</strong> Teme predilecte: animalul, vânătoarea, mitul originilor.",
+                    "<strong>Suport:</strong> Artă parietală (pe perete)."
+                ]
+            },
+            orient: {
+                title: "Arta Orientului Antic",
+                date: "Sudul și Estul Mediteranei",
+                points: [
+                    "<strong>Relieful și Convexitatea:</strong> Apariția reliefului și a ființelor înaripate.",
+                    "<strong>Narațiune Vizuală:</strong> Fragmentarea scenei în registre și episoade ierarhizate.",
+                    "<strong>Interferență:</strong> Combinarea elementelor decorative (pattern-uri) cu cele figurative.",
+                    "<strong>Focus:</strong> Studiul corporalității și anatomia artistică."
+                ]
+            },
+            egipt: {
+                title: "Arta Egiptului Antic",
+                date: "Serviciul Religiei și Suveranului",
+                points: [
+                    "<strong>Escatologie:</strong> Arta gravitează în jurul morții și vieții de apoi (piramida, mastaba).",
+                    "<strong>Caracter Simbolic:</strong> Imaginile sunt mitologice (evocare) și ideologice (putere).",
+                    "<strong>Convenționalism:</strong> Idealizarea fizionomiei, rigiditate corporală, reprezentare frontală.",
+                    "<strong>Regalia:</strong> Faraonul identificat prin sceptru, bici și coroană."
+                ]
+            },
+            grecia: {
+                title: "Arta Greciei Antice",
+                date: "Geometric -> Elenistic",
+                points: [
+                    "<strong>Etape:</strong> Geometrică, Orientalizantă, Arhaică, Clasică, Elenistică.",
+                    "<strong>Premise:</strong> Arta în serviciul mitologiei și al cetății.",
+                    "<strong>Geometric:</strong> Pattern-uri decorative și schematizare a corpului.",
+                    "<strong>Evoluție:</strong> Tendință spre perspectivă și umanism."
+                ]
+            }
+        };
+
+        const visualDetails = {
+            vedere: "Procesul fizic. Are legătură cu aparatul fiziologic și cel cognitiv. Este 'neutră'.",
+            privire: "Mai mult decât vedere. Implică intenție și relație. Sentimentul că ești privit se numește 'scopestezie'.",
+            viziune: "O fuziune de orizonturi. Un mod complex de a privi lumea, filtrat de categorii estetice."
+        };
+
+        // --- NAVIGATION LOGIC ---
+
+        function navigateTo(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-view').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('opacity-100');
+            });
+            
+            // Show target section
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+                // Small delay to allow CSS transition to catch the display block
+                setTimeout(() => {
+                    target.classList.add('opacity-100');
+                }, 10);
+            }
+            
+            // Mobile menu close
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // --- INTERACTION LOGIC ---
+
+        function updateVisualDetail(key) {
+            const box = document.getElementById('visual-detail-box');
+            box.innerHTML = `<strong>${key.charAt(0).toUpperCase() + key.slice(1)}:</strong> ${visualDetails[key]}`;
+            box.className = "bg-stone-800 text-white p-5 rounded-lg border border-stone-700 shadow-md animate-pulse-once";
+            setTimeout(() => { box.classList.remove('animate-pulse-once'); }, 500);
+        }
+
+        function switchMethodTab(tabId) {
+            // Reset contents
+            document.querySelectorAll('.method-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            // Reset tabs
+            const buttons = ['structura', 'analiza', 'opera'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`tab-${btn}`);
+                if (btn === tabId) {
+                    el.classList.remove('tab-inactive');
+                    el.classList.add('tab-active');
+                } else {
+                    el.classList.remove('tab-active');
+                    el.classList.add('tab-inactive');
+                }
+            });
+        }
+
+        function showEpochDetail(epochKey) {
+            const container = document.getElementById('epoch-content');
+            const data = epochData[epochKey];
+            
+            // Highlight button
+            const buttons = container.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                if(btn.onclick.toString().includes(epochKey)) {
+                    btn.classList.remove('bg-stone-200', 'text-stone-800');
+                    btn.classList.add('bg-stone-800', 'text-white');
+                } else {
+                    btn.classList.add('bg-stone-200', 'text-stone-800');
+                    btn.classList.remove('bg-stone-800', 'text-white');
+                }
+            });
+
+            container.innerHTML = `
+                <div class="opacity-0 transition-opacity duration-300" id="inner-epoch">
+                    <h3 class="text-xl font-bold mb-2 text-amber-800">${data.title}</h3>
+                    <p class="text-sm text-stone-500 italic mb-4">${data.date}</p>
+                    <ul class="space-y-3 text-stone-700 text-sm">
+                        ${data.points.map(p => `<li class="flex items-start"><span class="text-amber-600 mr-2">➜</span> <span>${p}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                document.getElementById('inner-epoch').classList.remove('opacity-0');
+            }, 50);
+        }
+
+        // --- CHARTS INITIALIZATION ---
+
+        window.onload = function() {
+            // 1. Discipline Evolution Chart (Line/Area)
+            const ctxDisc = document.getElementById('disciplineChart').getContext('2d');
+            new Chart(ctxDisc, {
+                type: 'line',
+                data: {
+                    labels: ['Antichitate (Pliniu)', 'Renaștere (Alberti)', 'Sec 18 (Hegel)', 'Sec 20 (Iconologie)'],
+                    datasets: [{
+                        label: 'Complexitatea Metodei',
+                        data: [20, 45, 70, 95],
+                        borderColor: '#b45309', // amber-700
+                        backgroundColor: 'rgba(180, 83, 9, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { display: false },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // 2. Artist Triad (Doughnut)
+            const ctxArtist = document.getElementById('artistTriadChart').getContext('2d');
+            new Chart(ctxArtist, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Limbaj', 'Gândire', 'Conștiință'],
+                    datasets: [{
+                        data: [33, 33, 33],
+                        backgroundColor: ['#3b82f6', '#22c55e', '#a855f7'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // 3. Epoch Comparison (Radar)
+            const ctxEpoch = document.getElementById('epochsChart').getContext('2d');
+            new Chart(ctxEpoch, {
+                type: 'radar',
+                data: {
+                    labels: ['Abstractizare', 'Narativitate', 'Simbolism Religios', 'Naturalism', 'Rigiditate'],
+                    datasets: [{
+                        label: 'Preistorie',
+                        data: [90, 20, 80, 10, 30],
+                        borderColor: '#78716c', // stone-500
+                        backgroundColor: 'rgba(120, 113, 108, 0.2)',
+                    },
+                    {
+                        label: 'Egipt',
+                        data: [40, 60, 100, 30, 90],
+                        borderColor: '#b45309', // amber-700
+                        backgroundColor: 'rgba(180, 83, 9, 0.2)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e7e5e4' },
+                            grid: { color: '#e7e5e4' },
+                            pointLabels: { font: { size: 10 } },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+
+            // Set initial state
+            showEpochDetail('preistorie');
+            navigateTo('intro'); // Start at intro
+        };
+
+    </script>
+</body>
+</html>
